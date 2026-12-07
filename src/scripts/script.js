@@ -129,6 +129,94 @@ const projects = {
 			live: "https://danielgomezfullstack.vercel.app/",
 		},
 	},
+	banco: {
+		image: [
+			"/img/proyects/previews/banco_preview.webp",
+			"/img/proyects/previews/banco_preview_mv.webp",
+		],
+		name: "Panel Banco",
+		description:
+			"Panel privado de finanzas personales que reúne cuentas e inversiones de varios bancos, actualiza los movimientos automáticamente y muestra en qué se va el dinero. Funciona también en el móvil.",
+		skills: [
+			{
+				iconSrc: "/img/icons/techIcons/backend/iconPython.svg",
+				iconAlt: "Logo de Python",
+				text: "Python",
+			},
+			{
+				iconSrc: "/img/icons/techIcons/frontend/iconJavaScript.svg",
+				iconAlt: "Logo de JavaScript",
+				text: "JavaScript",
+			},
+			{
+				iconSrc: "/img/icons/techIcons/frontend/iconHTML5.svg",
+				iconAlt: "Logo de HTML5",
+				text: "HTML5",
+			},
+			{
+				iconSrc: "/img/icons/techIcons/frontend/iconCSS.svg",
+				iconAlt: "Logo de CSS",
+				text: "CSS",
+			},
+		],
+		urls: {},
+	},
+	comparador: {
+		image: [
+			"/img/proyects/previews/comparador_preview.webp",
+			"/img/proyects/previews/comparador_preview_mv.webp",
+		],
+		name: "Comparador",
+		description:
+			"Aplicación privada que recoge cada día los precios de supermercados de Bilbao y dice dónde sale más barata la compra, con ofertas, carritos e inventario. Hecha con FastAPI y SQLite.",
+		skills: [
+			{
+				iconSrc: "/img/icons/techIcons/backend/iconPython.svg",
+				iconAlt: "Logo de Python",
+				text: "Python",
+			},
+			{
+				iconSrc: "/img/icons/techIcons/frontend/iconJavaScript.svg",
+				iconAlt: "Logo de JavaScript",
+				text: "JavaScript",
+			},
+			{
+				iconSrc: "/img/icons/techIcons/frontend/iconHTML5.svg",
+				iconAlt: "Logo de HTML5",
+				text: "HTML5",
+			},
+			{
+				iconSrc: "/img/icons/techIcons/frontend/iconCSS.svg",
+				iconAlt: "Logo de CSS",
+				text: "CSS",
+			},
+		],
+		urls: {},
+	},
+	oreka: {
+		image: [
+			"/img/proyects/previews/oreka_preview.webp",
+			"/img/proyects/previews/oreka_preview_mv.webp",
+		],
+		name: "Oreka",
+		description:
+			"Web de demostración para una clínica de fisioterapia ficticia de Bilbao, con un diseño editorial pensado para que los pacientes reserven una valoración.",
+		skills: [
+			{
+				iconSrc: "/img/icons/techIcons/frontend/iconAstro.svg",
+				iconAlt: "Logo de Astro",
+				text: "Astro",
+			},
+			{
+				iconSrc: "/img/icons/techIcons/frontend/iconTailwind.svg",
+				iconAlt: "Logo de Tailwind",
+				text: "Tailwind",
+			},
+		],
+		urls: {
+			live: "https://oreka-fisioterapia.vercel.app/",
+		},
+	},
 	adaxa: {
 		image: [
 			"/img/proyects/previews/Adaxa_preview.webp",
