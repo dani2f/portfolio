@@ -1,14 +1,8 @@
 {
+    "name": "Daniel Gómez - Desarrollador Full Stack",
+    "short_name": "Daniel Gómez",
     "icons": [
-        {
-            "src": "/img/logos/logoDanielAndroid192.png",
-            "type": "image/png",
-            "sizes": "192x192"
-        },
-        {
-            "src": "/img/logos/logoDanielAndroid512.png",
-            "type": "image/png",
-            "sizes": "512x512"
-        }
+        { "src": "/img/logos/icon-192.png", "type": "image/png", "sizes": "192x192" },
+        { "src": "/img/logos/icon-512.png", "type": "image/png", "sizes": "512x512" }
     ]
 }

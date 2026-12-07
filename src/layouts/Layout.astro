@@ -4,7 +4,7 @@ import SpeedInsights from "@vercel/speed-insights/astro";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<!-- Define la codificación de caracteres (UTF-8 soporta la mayoría de los caracteres) -->
 		<meta charset="UTF-8" />
@@ -12,29 +12,11 @@ import SpeedInsights from "@vercel/speed-insights/astro";
 		<!-- Configura la ventana gráfica para que la página se vea bien en dispositivos móviles -->
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
-		<link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
-		<!-- Ícono alternativo en formato SVG para navegadores que lo soporten -->
-		<link
-		rel="icon"
-		type="image/svg+xml"
-		href="/img/logos/logoDaniel-black.svg"
-		media="(prefers-color-scheme: light)"
-		/>
-		<!-- Modo oscuro → favicon blanco -->
-		<!-- Modo oscuro → favicon blanco -->
-		<link
-		rel="icon"
-		type="image/svg+xml"
-		href="/img/logos/logoDaniel-white.svg"
-		media="(prefers-color-scheme: dark)"
-		/>
-
-		<!-- Ícono para dispositivos Apple (por ejemplo, al guardar en la pantalla de inicio) -->
-		<link
-			rel="apple-touch-icon"
-			href="/img/logos/logoDanielApple.png"
-			sizes="any"
-		/>
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+		<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+		<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
 		<!-- Archivo de manifiesto para Progressive Web App (PWA) que define el icono para android de la app -->
 		<link rel="manifest" href="/manifest.webmanifest" />
@@ -43,7 +25,7 @@ import SpeedInsights from "@vercel/speed-insights/astro";
 		<!-- Descripción de la página -->
 		<meta
 			name="description"
-			content="Desarrollador Full Stack en Bilbao con experiencia en JavaScript, Laravel y Astro.js. Creando experiencias digitales modernas y optimizadas."
+			content="Portfolio de Daniel Gómez Cuevas, desarrollador full stack en Bilbao. Angular, PHP, Python, JavaScript y Astro. Proyectos, experiencia y CV."
 		/>
 		<!-- Palabras clave relevantes para la búsqueda -->
 		<meta
@@ -51,25 +33,25 @@ import SpeedInsights from "@vercel/speed-insights/astro";
 			content="Desarrollador Full Stack, Portfolio, Frontend, Backend, JavaScript, React.js, Astro.js, Bilbao, Desarrollo Web"
 		/>
 		<!-- Nombre del autor del sitio -->
-		<meta name="author" content="Daniel Gómez" />
+		<meta name="author" content="Daniel Gómez Cuevas" />
 
 		<!-- Open Graph Meta Tags: mejoran la apariencia cuando se comparte el enlace en redes sociales -->
 		<!-- Título que se mostrará al compartir -->
 		<meta
 			property="og:title"
-			content="Daniel Gómez - Desarrollador Full Stack"
+			content="Daniel Gómez Cuevas - Desarrollador Full Stack en Bilbao"
 		/>
 		<!-- Descripción breve para redes sociales -->
 		<meta
 			property="og:description"
-			content="Desarrollador Full Stack con pasión por la tecnología y el crecimiento profesional."
+			content="Portfolio de Daniel Gómez Cuevas, desarrollador full stack en Bilbao. Angular, PHP, Python, JavaScript y Astro. Proyectos, experiencia y CV."
 		/>
 		<!-- Imagen que se usará al compartir en redes sociales -->
-		<meta property="og:image" content="/img/logos/logoDanielRedes.svg" />
+		<meta property="og:image" content="https://danielgomezfullstack.vercel.app/img/og.png" />
 		<!-- URL del sitio web -->
 		<meta
 			property="og:url"
-			content="https://danielgomezfullstack.vercel.app"
+			content="https://danielgomezfullstack.vercel.app/"
 		/>
 		<!-- Tipo de contenido (en este caso, un sitio web) -->
 		<meta property="og:type" content="website" />
@@ -80,37 +62,50 @@ import SpeedInsights from "@vercel/speed-insights/astro";
 		<!-- Título que se mostrará en Twitter -->
 		<meta
 			name="twitter:title"
-			content="Daniel Gómez - Desarrollador Full Stack"
+			content="Daniel Gómez Cuevas - Desarrollador Full Stack en Bilbao"
 		/>
 		<!-- Descripción para Twitter -->
 		<meta
 			name="twitter:description"
-			content="Desarrollador con pasión por construir y seguir creciendo en el mundo del desarrollo web."
+			content="Portfolio de Daniel Gómez Cuevas, desarrollador full stack en Bilbao. Angular, PHP, Python, JavaScript y Astro. Proyectos, experiencia y CV."
 		/>
 		<!-- Imagen que aparecerá en la tarjeta de Twitter -->
-		<meta name="twitter:image" content="/img/logos/logoDanielRedes.svg" />
+		<meta name="twitter:image" content="https://danielgomezfullstack.vercel.app/img/og.png" />
 
 		<!-- Canonical URL -->
-		<link rel="canonical" href="https://danielgomezfullstack.vercel.app" />
+		<link rel="canonical" href="https://danielgomezfullstack.vercel.app/" />
 
 		<!-- Open Graph Locale -->
 		<meta property="og:locale" content="es_ES" />
-		<meta property="og:site_name" content="Daniel Gómez - Portfolio" />
+		<meta property="og:site_name" content="Daniel Gómez" />
 
 		<!-- Indica que la página fue generada usando Astro -->
 		<meta name="generator" content="Astro" />
+
+		<!-- Nombre del sitio que muestra Google en los resultados -->
+		<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "WebSite",
+			"name": "Daniel Gómez",
+			"alternateName": "Daniel Gómez Cuevas",
+			"url": "https://danielgomezfullstack.vercel.app/"
+		}
+		</script>
 
 		<!-- Schema.org JSON-LD -->
 		<script type="application/ld+json">
 		{
 			"@context": "https://schema.org",
 			"@type": "Person",
-			"name": "Daniel Gómez",
+			"name": "Daniel Gómez Cuevas",
+			"alternateName": "Daniel Gómez",
+			"image": "https://danielgomezfullstack.vercel.app/img/og.png",
 			"url": "https://danielgomezfullstack.vercel.app",
 			"jobTitle": "Desarrollador Full Stack",
 			"worksFor": {
 				"@type": "Organization",
-				"name": "Codigosa"
+				"name": "Hodeia"
 			},
 			"address": {
 				"@type": "PostalAddress",
@@ -128,7 +123,7 @@ import SpeedInsights from "@vercel/speed-insights/astro";
 		</script>
 
 		<!-- Título que se muestra en la pestaña del navegador -->
-		<title>Daniel Gómez - Desarrollador Full Stack</title>
+		<title>Daniel Gómez Cuevas - Desarrollador Full Stack en Bilbao</title>
 	</head>
 
 	<body class="pattern flex flex-col items-center w-full">
