@@ -1,4 +1,5 @@
 ---
+const en = Astro.url.pathname.startsWith("/en");
 import SkillCard from "../Card/SkillCard.astro";
 import Dropdown from "./Dropdown.astro";
 ---
@@ -11,24 +12,24 @@ import Dropdown from "./Dropdown.astro";
     2xl:text-[8rem] text-[var(--original-color)] font-special z-20 mb-8 zoom-in"
 		data-animate>
 		<!-- mb-[-1.7rem] sm:mb-[-1.9rem] md:mb-[-2.3rem] xl:mb-[-2.65rem] 2xl:mb-[-2.9rem] -->
-		Certificados
+		{en ? "Certificates" : "Certificados"}
 	</h2>
 
 	<article>
 		<Dropdown
 			link="/img/certificates/cursoAngular.pdf"
 			id="1"
-			name="Curso de Angular"
+			name={en ? "Angular course" : "Curso de Angular"}
 			certificateId="99232 1212 1212"
 			date="2024"
-			where="Curso de Linkedin"
+			where={en ? "LinkedIn course" : "Curso de Linkedin"}
 			skillsTitle={["AngularJs", "Scrum", "Full Stack", "Github"]}
 		/>
 
 		<Dropdown
 			link="/img/certificates/cursoCopilot.pdf"
 			id="2"
-			name="Curso de Copilot"
+			name={en ? "Copilot course" : "Curso de Copilot"}
 			certificateId="OA-2025-0117000743929"
 			date="2025"
 			where="Santander Open Academy"
@@ -38,9 +39,9 @@ import Dropdown from "./Dropdown.astro";
 		<Dropdown
 			link="/img/certificates/b2Euskera.pdf"
 			id="3"
-			name="Exención del B2 de Euskera"
+			name={en ? "Basque B2 certification (exemption)" : "Exención del B2 de Euskera"}
 			date="2021"
-			where="Gobierno Vasco"
+			where={en ? "Basque Government" : "Gobierno Vasco"}
 		/>
 	</article>
 </section>

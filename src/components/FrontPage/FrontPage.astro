@@ -1,4 +1,5 @@
 ---
+const en = Astro.url.pathname.startsWith("/en");
 import SkillCard from "../Card/SkillCard.astro";
 ---
 
@@ -22,7 +23,7 @@ import SkillCard from "../Card/SkillCard.astro";
 				class="text-[1.5rem] sm:text-[2.1rem] md:text-[2.8rem] lg:text-[2.18rem]
 		xl:text-[2rem] font-special text-[var(--second-char-color)] fade-left"
 				data-animate>
-				Desarrollador full stack
+				{en ? "Full stack developer" : "Desarrollador full stack"}
 			</h2>
 		</div>
 

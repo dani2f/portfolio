@@ -1,4 +1,5 @@
 ---
+const en = Astro.url.pathname.startsWith("/en");
 import SkillCard from "../Card/SkillCard.astro";
 const { id, name, certificateId, date, link, skillsTitle, where } = Astro.props;
 
@@ -53,7 +54,7 @@ const isValid = name && date && link && where;
 				</p>
 				<p
 					class="text-[0.8rem] md:text-base font-light text-[var(--second-char-color)]">
-					Fecha de obtención: {date}
+					{en ? "Issued" : "Fecha de obtención"}: {date}
 				</p>
 			</div>
 			<p class="font-light text-sm md:text-base">{where}</p>

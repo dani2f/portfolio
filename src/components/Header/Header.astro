@@ -1,4 +1,5 @@
 ---
+const en = Astro.url.pathname.startsWith("/en");
 import HeaderOption from "./HeaderOption.astro";
 ---
 
@@ -12,19 +13,22 @@ import HeaderOption from "./HeaderOption.astro";
 		class="hidden lg:flex flex-row items-center justify-between gap-[8rem] w-full">
 		<a class="text-2xl font-special" href="#frontPageSection">D</a>
 		<div>
-			<HeaderOption sectionName="proyectsSection">Proyectos</HeaderOption>
+			<HeaderOption sectionName="proyectsSection">{en ? "Projects" : "Proyectos"}</HeaderOption>
 			<HeaderOption sectionName="experienceSection"
-				>Experiencia</HeaderOption
+				>{en ? "Experience" : "Experiencia"}</HeaderOption
 			>
 			<HeaderOption sectionName="technologiesSection"
-				>Tecnologías</HeaderOption
+				>{en ? "Technologies" : "Tecnologías"}</HeaderOption
 			>
 			<HeaderOption sectionName="certificatesSection"
-				>Cértificados</HeaderOption
+				>{en ? "Certificates" : "Certificados"}</HeaderOption
 			>
 		</div>
 
 		<div class="lg:flex flex-row items-center gap-[1rem]">
+			<a href={en ? "/" : "/en/"} data-lang={en ? "es" : "en"} hreflang={en ? "es" : "en"}
+				aria-label={en ? "Ver en español" : "View in English"}
+				class="text-sm px-2 hover:text-[var(--original-color)]">{en ? "ES" : "EN"}</a>
 			<a
 				href="https://github.com/dani2f"
 				target="_blank"
@@ -65,13 +69,16 @@ import HeaderOption from "./HeaderOption.astro";
 	class="lg:hidden fixed inset-0 backdrop-blur-lg opacity-0 pointer-events-none transform transition-all duration-300 ease-in-out z-[9998]">
 	<nav
 		class="flex flex-col items-center justify-center space-y-4 h-full text-xl gap-3">
-		<HeaderOption sectionName="proyectsSection">Proyectos</HeaderOption>
-		<HeaderOption sectionName="experienceSection">Experiencia</HeaderOption>
+		<HeaderOption sectionName="proyectsSection">{en ? "Projects" : "Proyectos"}</HeaderOption>
+		<HeaderOption sectionName="experienceSection">{en ? "Experience" : "Experiencia"}</HeaderOption>
 		<HeaderOption sectionName="technologiesSection"
-			>Tecnologías</HeaderOption
+			>{en ? "Technologies" : "Tecnologías"}</HeaderOption
 		>
 		<HeaderOption sectionName="certificatesSection"
-			>Cértificados</HeaderOption
+			>{en ? "Certificates" : "Certificados"}</HeaderOption
 		>
+		<a href={en ? "/" : "/en/"} data-lang={en ? "es" : "en"} hreflang={en ? "es" : "en"}
+				aria-label={en ? "Ver en español" : "View in English"}
+				class="px-4 py-2 hover:text-[var(--original-color)]">{en ? "ES" : "EN"}</a>
 	</nav>
 </div>

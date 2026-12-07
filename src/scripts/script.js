@@ -278,6 +278,40 @@ const projects = {
 	},
 };
 
+// Versión en inglés (/en/): solo cambian los textos
+if (document.documentElement.lang === "en") {
+	const en = {
+		"codigosa": {
+			"description": "A project to help businesses go digital and gain visibility online, building any kind of website tailored to each client."
+		},
+		"hireflow": {
+			"name": "HireFlow AI",
+			"description": "A job search app that uses AI to find companies near you that match your profile and send them applications by email, so you can apply to many in very little time."
+		},
+		"portfolio": {
+			"description": "The projects I build in my free time, along with my work experience, the technologies I use and the certificates I have earned."
+		},
+		"banco": {
+			"name": "Bank Dashboard",
+			"description": "A private personal finance dashboard that brings together accounts and investments from several banks, updates transactions automatically and shows where the money goes. Works on mobile too."
+		},
+		"comparador": {
+			"name": "Price Comparator",
+			"description": "A private app that collects supermarket prices in Bilbao every day and tells you where your shopping is cheapest, with offers, carts and inventory. Built with FastAPI and SQLite."
+		},
+		"oreka": {
+			"description": "A demo website for a fictional physiotherapy clinic in Bilbao, with an editorial design aimed at getting patients to book an assessment."
+		},
+		"adaxa": {
+			"description": "Landing page for a web development company, presenting its services."
+		},
+		"bilbaoskp": {
+			"description": "A project for an escape room business that wanted online booking and online games. Customers buy vouchers on the site and use them to buy or book escape rooms."
+		}
+	};
+	for (const id in en) Object.assign(projects[id], en[id]);
+}
+
 // 2. Función para crear una skill card
 function createSkillCard({ href, iconSrc, iconAlt, text }) {
 	const skillCard = document.createElement("a");

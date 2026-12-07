@@ -1,13 +1,41 @@
 ---
 import "../styles/styles.css";
 import SpeedInsights from "@vercel/speed-insights/astro";
+
+const en = Astro.url.pathname.startsWith("/en");
+const url = en ? "https://danielgomezfullstack.vercel.app/en/" : "https://danielgomezfullstack.vercel.app/";
+const title = en
+	? "Daniel Gómez Cuevas - Full Stack Developer in Bilbao, Spain"
+	: "Daniel Gómez Cuevas - Desarrollador Full Stack en Bilbao";
+const description = en
+	? "Portfolio of Daniel Gómez Cuevas, full stack developer based in Bilbao, Spain. Angular, PHP, Python, JavaScript and Astro. Projects, experience and CV."
+	: "Portfolio de Daniel Gómez Cuevas, desarrollador full stack en Bilbao. Angular, PHP, Python, JavaScript y Astro. Proyectos, experiencia y CV.";
+const image = en ? "https://danielgomezfullstack.vercel.app/img/og-en.png" : "https://danielgomezfullstack.vercel.app/img/og.png";
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={en ? "en" : "es"}>
 	<head>
 		<!-- Define la codificación de caracteres (UTF-8 soporta la mayoría de los caracteres) -->
 		<meta charset="UTF-8" />
+
+		<!-- Idioma: la primera visita con un navegador que no está en español (ni euskera,
+		     catalán o gallego) pasa a /en/. Manda lo que se elija en el selector.
+		     A los buscadores no se les redirige, para que indexen las dos versiones. -->
+		<script is:inline>
+			(() => {
+				let saved;
+				try { saved = localStorage.getItem("lang"); } catch {}
+				document.addEventListener("click", (e) => {
+					const a = e.target.closest("a[data-lang]");
+					if (a) try { localStorage.setItem("lang", a.dataset.lang); } catch {}
+				});
+				if (location.pathname !== "/") return;
+				if (/bot|crawl|spider|google|bing|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent)) return;
+				const spanish = (navigator.languages || [navigator.language]).some((l) => /^(es|eu|ca|gl)\b/i.test(l));
+				if (saved === "en" || (!saved && !spanish)) location.replace("/en/" + location.hash);
+			})();
+		</script>
 
 		<!-- Configura la ventana gráfica para que la página se vea bien en dispositivos móviles -->
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,7 +53,7 @@ import SpeedInsights from "@vercel/speed-insights/astro";
 		<!-- Descripción de la página -->
 		<meta
 			name="description"
-			content="Portfolio de Daniel Gómez Cuevas, desarrollador full stack en Bilbao. Angular, PHP, Python, JavaScript y Astro. Proyectos, experiencia y CV."
+			content={description}
 		/>
 		<!-- Palabras clave relevantes para la búsqueda -->
 		<meta
@@ -39,19 +67,19 @@ import SpeedInsights from "@vercel/speed-insights/astro";
 		<!-- Título que se mostrará al compartir -->
 		<meta
 			property="og:title"
-			content="Daniel Gómez Cuevas - Desarrollador Full Stack en Bilbao"
+			content={title}
 		/>
 		<!-- Descripción breve para redes sociales -->
 		<meta
 			property="og:description"
-			content="Portfolio de Daniel Gómez Cuevas, desarrollador full stack en Bilbao. Angular, PHP, Python, JavaScript y Astro. Proyectos, experiencia y CV."
+			content={description}
 		/>
 		<!-- Imagen que se usará al compartir en redes sociales -->
-		<meta property="og:image" content="https://danielgomezfullstack.vercel.app/img/og.png" />
+		<meta property="og:image" content={image} />
 		<!-- URL del sitio web -->
 		<meta
 			property="og:url"
-			content="https://danielgomezfullstack.vercel.app/"
+			content={url}
 		/>
 		<!-- Tipo de contenido (en este caso, un sitio web) -->
 		<meta property="og:type" content="website" />
@@ -62,21 +90,24 @@ import SpeedInsights from "@vercel/speed-insights/astro";
 		<!-- Título que se mostrará en Twitter -->
 		<meta
 			name="twitter:title"
-			content="Daniel Gómez Cuevas - Desarrollador Full Stack en Bilbao"
+			content={title}
 		/>
 		<!-- Descripción para Twitter -->
 		<meta
 			name="twitter:description"
-			content="Portfolio de Daniel Gómez Cuevas, desarrollador full stack en Bilbao. Angular, PHP, Python, JavaScript y Astro. Proyectos, experiencia y CV."
+			content={description}
 		/>
 		<!-- Imagen que aparecerá en la tarjeta de Twitter -->
-		<meta name="twitter:image" content="https://danielgomezfullstack.vercel.app/img/og.png" />
+		<meta name="twitter:image" content={image} />
 
 		<!-- Canonical URL -->
-		<link rel="canonical" href="https://danielgomezfullstack.vercel.app/" />
+		<link rel="canonical" href={url} />
+		<link rel="alternate" hreflang="es" href="https://danielgomezfullstack.vercel.app/" />
+		<link rel="alternate" hreflang="en" href="https://danielgomezfullstack.vercel.app/en/" />
+		<link rel="alternate" hreflang="x-default" href="https://danielgomezfullstack.vercel.app/en/" />
 
 		<!-- Open Graph Locale -->
-		<meta property="og:locale" content="es_ES" />
+		<meta property="og:locale" content={en ? "en_US" : "es_ES"} />
 		<meta property="og:site_name" content="Daniel Gómez" />
 
 		<!-- Indica que la página fue generada usando Astro -->
@@ -126,7 +157,7 @@ import SpeedInsights from "@vercel/speed-insights/astro";
 		</script>
 
 		<!-- Título que se muestra en la pestaña del navegador -->
-		<title>Daniel Gómez Cuevas - Desarrollador Full Stack en Bilbao</title>
+		<title>{title}</title>
 	</head>
 
 	<body class="pattern flex flex-col items-center w-full">

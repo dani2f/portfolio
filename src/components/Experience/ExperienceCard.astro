@@ -1,4 +1,5 @@
 ---
+const en = Astro.url.pathname.startsWith("/en");
 import SkillCard from "../Card/SkillCard.astro";
 
 const { company, job, date, jobInfo, texts, img } = Astro.props;
@@ -21,7 +22,7 @@ const textsArray = Array.isArray(texts) ? texts : [];
 				<img
 					class="max-w-[5rem] md:max-w-[4rem] lg:max-w-[5rem] xl:max-w-[7rem] object-contain w-full h-full"
 					src={img}
-					alt={`Logo de ${company}`}
+					alt={en ? `${company} logo` : `Logo de ${company}`}
 				/>
 			</div>
 

@@ -1,4 +1,6 @@
 ---
+const en = Astro.url.pathname.startsWith("/en");
+const t = (es: string, ing: string) => (en ? ing : es);
 import SkillCard from "../Card/SkillCard.astro";
 
 import ExperienceCard from "./ExperienceCard.astro";
@@ -11,19 +13,19 @@ import ExperienceCard from "./ExperienceCard.astro";
 		class="text-5xl sm:text-[3.7rem] md:text-[5rem] lg:text-[6.3rem] xl:text-[7.3rem]
 	2xl:text-[8rem] text-[var(--original-color)] font-special z-20 mb-[-1.7rem] sm:mb-[-1.9rem] md:mb-[-2.3rem] xl:mb-[-2.65rem] 2xl:mb-[-2.9rem] zoom-in"
 		data-animate>
-		Experiencia
+		{en ? "Experience" : "Experiencia"}
 	</h2>
 
 	<ExperienceCard
 		img="/img/logos/logoHodeia.svg"
 		company="Hodeia"
 		job="Full Stack Developer"
-		date="Febrero 2026 - Actualidad"
-		jobInfo={["Bilbao, España", "Híbrido", "Jornada completa"]}
+		date={en ? "February 2026 - Present" : "Febrero 2026 - Actualidad"}
+		jobInfo={[t("Bilbao, España", "Bilbao, Spain"), t("Híbrido", "Hybrid"), t("Jornada completa", "Full-time")]}
 		texts={[
-			"Desarrollador Full Stack",
-			"Función: Desarrollar una aplicación para fábricas que ayuda a aumentar la eficiencia y los ingresos. Incluye módulos de fichajes, incidencias, cambios de línea de producción, etc.",
-			"Tecnologías: Angular, PHP, JavaScript, Workbench, Azure, Microsoft Teams",
+			t("Desarrollador Full Stack", "Full Stack Developer"),
+			t("Función: Desarrollar una aplicación para fábricas que ayuda a aumentar la eficiencia y los ingresos. Incluye módulos de fichajes, incidencias, cambios de línea de producción, etc.", "Role: Building an application for factories that helps increase efficiency and revenue. It includes modules for time tracking, incidents, production line changeovers and more."),
+			t("Tecnologías: Angular, PHP, JavaScript, Workbench, Azure, Microsoft Teams", "Tech: Angular, PHP, JavaScript, Workbench, Azure, Microsoft Teams"),
 		]}
 	/>
 
@@ -31,12 +33,12 @@ import ExperienceCard from "./ExperienceCard.astro";
 		img="/img/logos/logoIdeable.webp"
 		company="Ideable "
 		job="Full Stack Developer"
-		date="Julio 2025 - Enero 2026"
-		jobInfo={["Barakaldo, España", "Remoto", "Jornada completa"]}
+		date={en ? "July 2025 - January 2026" : "Julio 2025 - Enero 2026"}
+		jobInfo={[t("Barakaldo, España", "Barakaldo, Spain"), t("Remoto", "Remote"), t("Jornada completa", "Full-time")]}
 		texts={[
-			"Desarrollador Full Stack",
-			"Función: Desarrollar aplicaciones web a traves de Angular y Django",
-			"Tecnologías: Angular, Typescript, Python, Django, Git, GitLab, Docker, BaseCamp, Jira, Tests unitarios",
+			t("Desarrollador Full Stack", "Full Stack Developer"),
+			t("Función: Desarrollar aplicaciones web a traves de Angular y Django", "Role: Developing web applications with Angular and Django"),
+			t("Tecnologías: Angular, Typescript, Python, Django, Git, GitLab, Docker, BaseCamp, Jira, Tests unitarios", "Tech: Angular, TypeScript, Python, Django, Git, GitLab, Docker, Basecamp, Jira, unit tests"),
 		]}
 	/>
 
@@ -44,24 +46,24 @@ import ExperienceCard from "./ExperienceCard.astro";
 		img="/img/logos/logoCodigosa.svg"
 		company="Codigosa (startup)"
 		job="Full Stack Software Developer"
-		date="Abril 2024 - Actualidad"
-		jobInfo={["Bilbao, España", "Remoto", "Tiempo partido"]}
+		date={en ? "April 2024 - Present" : "Abril 2024 - Actualidad"}
+		jobInfo={[t("Bilbao, España", "Bilbao, Spain"), t("Remoto", "Remote"), t("Tiempo partido", "Part-time")]}
 		texts={[
-			"CEO de la startup",
-			"Función: Desarrollador FullStack y Diseñador  con el objetivo de ayudar a digitalizar y aumentar la visibilidad de los negocios",
-			"Tecnologías: JavaScript, Tailwind, Astro, Wordpress, CSS3, HTML5, GitHub",
+			t("CEO de la startup", "Startup CEO"),
+			t("Función: Desarrollador FullStack y Diseñador  con el objetivo de ayudar a digitalizar y aumentar la visibilidad de los negocios", "Role: Full stack developer and designer, helping businesses go digital and become more visible"),
+			t("Tecnologías: JavaScript, Tailwind, Astro, Wordpress, CSS3, HTML5, GitHub", "Tech: JavaScript, Tailwind, Astro, WordPress, CSS3, HTML5, GitHub"),
 		]}
 	/>
 	<ExperienceCard
 		img="/img/logos/logoGekkotech.webp"
 		company="Gekkotech (startup)"
 		job="Backend Software Developer"
-		date="Marzo 2025 - Junio 2025"
-		jobInfo={["Zaragoza, España", "Remoto", "Prácticas"]}
+		date={en ? "March 2025 - June 2025" : "Marzo 2025 - Junio 2025"}
+		jobInfo={[t("Zaragoza, España", "Zaragoza, Spain"), t("Remoto", "Remote"), t("Prácticas", "Internship")]}
 		texts={[
-			"Desarrollador Backend",
-			"Función: Desarrollar la automatizacion de tests a través de Python para comprobar el estado de la aplicacion de una aplicación para restaurantes",
-			"Tecnologías: Python, Pycharm, Github, Rust",
+			t("Desarrollador Backend", "Backend Developer"),
+			t("Función: Desarrollar la automatizacion de tests a través de Python para comprobar el estado de la aplicacion de una aplicación para restaurantes", "Role: Automating tests in Python to monitor the health of an application for restaurants"),
+			t("Tecnologías: Python, Pycharm, Github, Rust", "Tech: Python, PyCharm, GitHub, Rust"),
 		]}
 	/>
 </section>

@@ -1,0 +1,12 @@
+---
+import Main from "../../components/Main.astro";
+import Header from "../../components/Header/Header.astro";
+import Layout from "../../layouts/Layout.astro";
+
+export const prerender = true;
+---
+
+<Layout>
+	<Header />
+	<Main />
+</Layout>
