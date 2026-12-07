@@ -113,6 +113,42 @@ import TechnologiesCard from "./TechnologiesCard.astro";
 			</div>
 		</div>
 
+		<!-- Caja para IA -->
+		<div class="flex flex-col items-start justify-center gap-4 relative">
+			<!-- Bola para IA -->
+			<div
+				class="absolute top-[0.42rem] left-[-1.533rem] sm:left-[-1.53rem] w-4 h-4 bg-white rounded-full shadow-[0_0_8px_rgba(255,255,255,0.8)]">
+			</div>
+
+			<h3 class="text-2xl font-standard font-normal">{en ? "AI" : "IA"}</h3>
+			<div class="flex flex-row flex-wrap items-center gap-4">
+				<TechnologiesCard
+					title="Claude"
+					src="/img/icons/techIcons/ai/iconClaude.svg"
+				/>
+				<TechnologiesCard
+					title="OpenCode"
+					src="/img/icons/techIcons/ai/iconOpenCode.svg"
+				/>
+				<TechnologiesCard
+					title="Skills"
+					src="/img/icons/techIcons/ai/iconSkills.svg"
+				/>
+				<TechnologiesCard
+					title={en ? "Agents" : "Agentes"}
+					src="/img/icons/techIcons/ai/iconAgents.svg"
+				/>
+				<TechnologiesCard
+					title="MCP"
+					src="/img/icons/techIcons/ai/iconMcp.svg"
+				/>
+				<TechnologiesCard
+					title={en ? "Automation" : "Automatizar"}
+					src="/img/icons/techIcons/ai/iconAutomation.svg"
+				/>
+			</div>
+		</div>
+
 		<!-- Caja para Diseño -->
 		<div class="flex flex-col items-start justify-center gap-4 relative">
 			<!-- Bola para diseño -->
